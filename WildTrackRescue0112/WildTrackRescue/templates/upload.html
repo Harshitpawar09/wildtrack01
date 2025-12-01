@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-1">
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Suggestions</h2>
+                <div class="space-y-3">
+                    <div class="p-3 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition">
+                        <p class="text-sm font-semibold text-gray-800">Clear, well-lit photos</p>
+                        <p class="text-xs text-gray-600">Better lighting improves accuracy</p>
+                    </div>
+                    <div class="p-3 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition">
+                        <p class="text-sm font-semibold text-gray-800">Close-up shots</p>
+                        <p class="text-xs text-gray-600">Closer images yield better results</p>
+                    </div>
+                    <div class="p-3 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition">
+                        <p class="text-sm font-semibold text-gray-800">Multiple angles</p>
+                        <p class="text-xs text-gray-600">Try different perspectives</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Recent History</h2>
+                <div class="space-y-3">
+                    {% for item in history %}
+                    <div class="p-3 border-b last:border-b-0">
+                        <p class="text-sm font-semibold text-gray-800">{{ item.species }}</p>
+                        <p class="text-xs text-gray-500">{{ item.date }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-6">Upload & Analyze</h1>
+                
+                <div id="uploadSection">
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-12 text-center mb-6">
+                        <i class="fas fa-cloud-upload-alt text-gray-400 text-6xl mb-4"></i>
+                        <p class="text-gray-600 mb-4">Drag & drop an image or click to browse</p>
+                        <input type="file" id="fileInput" accept="image/*" class="hidden">
+                        <button onclick="document.getElementById('fileInput').click()" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition">
+                            Choose File
+                        </button>
+                    </div>
+
+                    <div id="imagePreview" class="hidden mb-6">
+                        <img id="previewImage" class="w-full max-h-96 object-contain rounded-lg mb-4">
+                        <button id="analyzeBtn" class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+                            <i class="fas fa-brain mr-2"></i>Analyze with CNN
+                        </button>
+                    </div>
+                </div>
+
+                <div id="loadingSection" class="hidden text-center py-12">
+                    <div class="inline-block animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-green-600 mb-4"></div>
+                    <p class="text-gray-600">Analyzing image with CNN...</p>
+                </div>
+
+                <div id="resultSection" class="hidden">
+                    <div class="bg-green-50 border-l-4 border-green-600 p-6 rounded-lg mb-6">
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-600 text-3xl mr-4"></i>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-2" id="speciesName"></h3>
+                                <p class="text-gray-600 italic mb-2" id="scientificName"></p>
+                                <div class="mb-4">
+                                    <span class="text-sm text-gray-600">Confidence: </span>
+                                    <span class="text-lg font-semibold text-green-600" id="confidence"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2"><i class="fas fa-info-circle text-green-600 mr-2"></i>Description</h4>
+                            <p class="text-gray-600 text-sm" id="description"></p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2"><i class="fas fa-tree text-green-600 mr-2"></i>Habitat</h4>
+                            <p class="text-gray-600 text-sm" id="habitat"></p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2"><i class="fas fa-utensils text-green-600 mr-2"></i>Diet</h4>
+                            <p class="text-gray-600 text-sm" id="diet"></p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2"><i class="fas fa-shield-alt text-green-600 mr-2"></i>Conservation Status</h4>
+                            <p class="text-gray-600 text-sm" id="conservation"></p>
+                        </div>
+                    </div>
+
+                    <button id="analyzeAnother" class="w-full bg-gray-600 text-white py-3 rounded-lg font-semibold hover:bg-gray-700 transition">
+                        Analyze Another Image
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const fileInput = document.getElementById('fileInput');
+    const imagePreview = document.getElementById('imagePreview');
+    const previewImage = document.getElementById('previewImage');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const uploadSection = document.getElementById('uploadSection');
+    const loadingSection = document.getElementById('loadingSection');
+    const resultSection = document.getElementById('resultSection');
+    const analyzeAnother = document.getElementById('analyzeAnother');
+
+    fileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImage.src = e.target.result;
+                imagePreview.classList.remove('hidden');
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+
+    analyzeBtn.addEventListener('click', async function() {
+        uploadSection.classList.add('hidden');
+        loadingSection.classList.remove('hidden');
+
+        setTimeout(async () => {
+            try {
+                const formData = new FormData();
+                formData.append('image', fileInput.files[0]);
+                
+                const response = await fetch('/api/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+
+                document.getElementById('speciesName').textContent = result.name;
+                document.getElementById('scientificName').textContent = result.scientific;
+                document.getElementById('confidence').textContent = result.confidence + '%';
+                document.getElementById('description').textContent = result.description;
+                document.getElementById('habitat').textContent = result.habitat;
+                document.getElementById('diet').textContent = result.diet;
+                document.getElementById('conservation').textContent = result.conservation;
+
+                loadingSection.classList.add('hidden');
+                resultSection.classList.remove('hidden');
+            } catch (error) {
+                console.error('Error:', error);
+                loadingSection.classList.add('hidden');
+                uploadSection.classList.remove('hidden');
+                alert('Error analyzing image. Please try again.');
+            }
+        }, 2000);
+    });
+
+    analyzeAnother.addEventListener('click', function() {
+        resultSection.classList.add('hidden');
+        uploadSection.classList.remove('hidden');
+        imagePreview.classList.add('hidden');
+        fileInput.value = '';
+    });
+</script>
+{% endblock %}

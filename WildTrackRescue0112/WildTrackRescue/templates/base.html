@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}WildTrack - AI Species Identifier{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center">
+                        <i class="fas fa-paw text-green-600 text-2xl mr-2"></i>
+                        <span class="text-2xl font-bold text-gray-800">WildTrack</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-8">
+                    <a href="/" class="text-gray-700 hover:text-green-600 font-medium transition">Home</a>
+                    <a href="/upload" class="text-gray-700 hover:text-green-600 font-medium transition">Upload</a>
+                    <a href="/about" class="text-gray-700 hover:text-green-600 font-medium transition">About</a>
+                    <a href="/contact" class="text-gray-700 hover:text-green-600 font-medium transition">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center">
+                <p class="text-gray-400">&copy; 2024 WildTrack. AI-Powered Species Identification.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

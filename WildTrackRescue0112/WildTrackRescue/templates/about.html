@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bg-gradient-to-r from-green-600 to-green-800 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-4xl font-bold mb-4">About WildTrack</h1>
+        <p class="text-xl">AI-Powered Species Identification for Wildlife Conservation</p>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">Problem Statement</h2>
+        <div class="prose max-w-none">
+            <p class="text-gray-600 mb-4">
+                Wildlife conservation efforts often face significant challenges in accurately identifying and tracking animal species in their natural habitats. Traditional identification methods are time-consuming, require expert knowledge, and are not scalable for large-scale conservation projects.
+            </p>
+            <p class="text-gray-600 mb-4">
+                Field researchers, wildlife enthusiasts, and conservation organizations need a quick, accurate, and accessible way to identify species from photographs. Misidentification can lead to incorrect data collection, flawed research conclusions, and ineffective conservation strategies.
+            </p>
+            <p class="text-gray-600">
+                The increasing volume of wildlife photography from camera traps, citizen scientists, and researchers creates a data processing bottleneck that prevents timely analysis and action.
+            </p>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">Proposed Solution</h2>
+        <div class="prose max-w-none">
+            <p class="text-gray-600 mb-4">
+                WildTrack leverages advanced artificial intelligence and deep learning to provide instant, accurate species identification from photographs. Our solution democratizes wildlife identification by making expert-level analysis accessible to everyone.
+            </p>
+            <p class="text-gray-600 mb-4">
+                <strong>Key Features:</strong>
+            </p>
+            <ul class="list-disc pl-6 text-gray-600 mb-4">
+                <li class="mb-2">Instant species identification using Convolutional Neural Networks (CNN)</li>
+                <li class="mb-2">High accuracy rates powered by extensive training datasets</li>
+                <li class="mb-2">User-friendly interface requiring no technical expertise</li>
+                <li class="mb-2">Detailed species information including habitat, diet, and conservation status</li>
+                <li class="mb-2">Historical tracking of identified species for research purposes</li>
+                <li class="mb-2">Scalable solution supporting thousands of species worldwide</li>
+            </ul>
+            <p class="text-gray-600">
+                By combining cutting-edge AI technology with ecological expertise, WildTrack empowers researchers, conservationists, and nature enthusiasts to contribute meaningfully to wildlife preservation efforts.
+            </p>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg p-8">
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">Key Technologies</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="border-l-4 border-green-600 pl-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-2">
+                    <i class="fas fa-brain text-green-600 mr-2"></i>TensorFlow / CNN
+                </h3>
+                <p class="text-gray-600">
+                    Advanced deep learning framework utilizing Convolutional Neural Networks for image classification and species recognition with high accuracy.
+                </p>
+            </div>
+            <div class="border-l-4 border-blue-600 pl-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-2">
+                    <i class="fas fa-table text-blue-600 mr-2"></i>Pandas
+                </h3>
+                <p class="text-gray-600">
+                    Powerful data manipulation and analysis library for processing species databases, research data, and identification statistics.
+                </p>
+            </div>
+            <div class="border-l-4 border-purple-600 pl-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-2">
+                    <i class="fas fa-chart-line text-purple-600 mr-2"></i>Matplotlib
+                </h3>
+                <p class="text-gray-600">
+                    Comprehensive data visualization library for generating insights, trends, and statistical analysis of identification patterns.
+                </p>
+            </div>
+            <div class="border-l-4 border-red-600 pl-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-2">
+                    <i class="fas fa-server text-red-600 mr-2"></i>Python / Flask
+                </h3>
+                <p class="text-gray-600">
+                    Robust backend framework providing RESTful API endpoints, handling image processing, and serving the web application efficiently.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
